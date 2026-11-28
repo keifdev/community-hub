@@ -1,0 +1,10 @@
+from app.routers.members import router as members_router
+from app.routers.events import router as events_router
+from app.routers.attendance import router as attendance_router
+from app.routers.ministries import router as ministries_router
+from app.routers.users import router as users_router
+from app.routers.finance import router as finance_router
+from app.routers.requests import router as requests_router
+from app.routers.announcements import router as announcements_router
+from app.routers.audit import router as audit_router
+from app.routers.auth import router as auth_router

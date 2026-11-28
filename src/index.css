@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #FFFFFF;
+    color: #1A2E28;      /* New Dark Green Text */
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+}
+
+@layer components {
+  /* Glassmorphism on a white canvas */
+  /* Smooth mesh gradient (bright green, no blobs) that the glass cards pick color from */
+  .app-bg-light {
+    background:
+      radial-gradient(55% 50% at 12% 8%, #CBF0DA 0%, rgba(203, 240, 218, 0) 65%),
+      radial-gradient(45% 45% at 88% 22%, #FCE8B6 0%, rgba(252, 232, 182, 0) 62%),
+      radial-gradient(60% 55% at 62% 98%, #9FD9BA 0%, rgba(159, 217, 186, 0) 68%),
+      radial-gradient(40% 40% at 4% 80%, #B8E6CC 0%, rgba(184, 230, 204, 0) 65%),
+      #EAF7EF;
+  }
+
+  /* Scene colors live in variables so one class swaps the whole mood. Default = emerald. */
+  .scene-emerald {
+    --scene-base: #050F0B;
+    --glow-a: rgba(242, 163, 58, 0.30);
+    --glow-b: rgba(47, 191, 143, 0.18);
+    --glow-c: rgba(31, 143, 107, 0.26);
+    --orb-a: rgba(232, 169, 78, 0.32);
+    --orb-b: rgba(52, 211, 153, 0.14);
+    --orb-c: rgba(232, 169, 78, 0.16);
+    --orb-d: rgba(110, 231, 183, 0.20);
+    --panel: rgba(7, 20, 16, 0.78);
+    --panel-soft: rgba(7, 20, 16, 0.45);
+    --panel-solid: #0A1A15;
+    --hl: #6EE7B7;
+    --banner-a: #0E6A4D;
+    --banner-b: #13906A;
+    --banner-c: #1FB085;
+  }
+
+  /* Dark scene backdrop (dashboard) */
+  .app-bg {
+    background:
+      radial-gradient(48% 44% at 86% 6%, var(--glow-a) 0%, transparent 66%),
+      radial-gradient(46% 50% at 8% 32%, var(--glow-b) 0%, transparent 66%),
+      radial-gradient(60% 55% at 70% 102%, var(--glow-c) 0%, transparent 70%),
+      var(--scene-base);
+  }
+
+  /* Frosted card for the light pages (mint backdrop) */
+  .glass-light {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.52));
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(45, 90, 76, 0.07);
+    box-shadow:
+      0 1px 2px rgba(30, 61, 50, 0.04),
+      0 10px 28px -12px rgba(30, 61, 50, 0.16);
+  }
+
+  /* Presets: set SCENE in DashboardLayout.jsx to one of these */
+  .scene-violet {
+    --scene-base: #0B0820;
+    --glow-a: rgba(236, 72, 153, 0.30);
+    --glow-b: rgba(59, 130, 246, 0.36);
+    --glow-c: rgba(124, 58, 237, 0.55);
+    --orb-a: rgba(244, 114, 182, 0.34);
+    --orb-b: rgba(96, 165, 250, 0.26);
+    --orb-c: rgba(167, 139, 250, 0.22);
+    --orb-d: rgba(139, 92, 246, 0.40);
+    --panel: rgba(18, 12, 45, 0.70);
+    --panel-soft: rgba(18, 12, 45, 0.40);
+    --panel-solid: #120C2D;
+    --hl: #C4B5FD;
+    --banner-a: #2E1A7A;
+    --banner-b: #4C2FB8;
+    --banner-c: #6D4FE0;
+  }
+
+  .scene-ocean {
+    --scene-base: #061622;
+    --glow-a: rgba(56, 189, 248, 0.34);
+    --glow-b: rgba(45, 212, 191, 0.34);
+    --glow-c: rgba(14, 116, 144, 0.58);
+    --orb-a: rgba(56, 189, 248, 0.34);
+    --orb-b: rgba(45, 212, 191, 0.26);
+    --orb-c: rgba(125, 211, 252, 0.18);
+    --orb-d: rgba(34, 211, 238, 0.36);
+    --panel: rgba(7, 28, 42, 0.70);
+    --panel-soft: rgba(7, 28, 42, 0.40);
+    --panel-solid: #071C2A;
+    --hl: #7DD3FC;
+    --banner-a: #0C4A6E;
+    --banner-b: #0E7490;
+    --banner-c: #0891B2;
+  }
+
+  .scene-rose {
+    --scene-base: #1A0A14;
+    --glow-a: rgba(251, 146, 60, 0.34);
+    --glow-b: rgba(244, 63, 94, 0.32);
+    --glow-c: rgba(190, 24, 93, 0.50);
+    --orb-a: rgba(251, 146, 60, 0.34);
+    --orb-b: rgba(251, 113, 133, 0.26);
+    --orb-c: rgba(253, 164, 175, 0.18);
+    --orb-d: rgba(244, 63, 94, 0.36);
+    --panel: rgba(40, 12, 28, 0.70);
+    --panel-soft: rgba(40, 12, 28, 0.40);
+    --panel-solid: #280C1C;
+    --hl: #FDA4AF;
+    --banner-a: #7A1038;
+    --banner-b: #A3174A;
+    --banner-c: #C42B5E;
+  }
+
+  /* Frosted glass pane: translucent diagonal sheen, heavy blur, light edge on the top-left */
+  .glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.09) 100%);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 20px 44px -18px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 cursor-pointer border border-transparent;
+  }
+
+  .btn-primary {
+    @apply bg-[#E8A94E] text-[#10261F] shadow-sm hover:bg-[#F4C57D] hover:-translate-y-0.5;
+  }
+
+  .btn-accent {
+    @apply bg-[#E8A94E] text-[#1A2E28] hover:bg-[#F4C57D];
+  }
+
+  .btn-success {
+    @apply bg-green-700 text-white hover:bg-green-800;
+  }
+
+  .btn-danger {
+    @apply bg-red-700 text-white hover:bg-red-800;
+  }
+
+  .btn-outline {
+    @apply bg-white/5 text-white border-white/20 hover:bg-white/10;
+  }
+
+  .stat-card {
+    @apply bg-white p-5 rounded-2xl shadow-sm border border-[#E4EBE7] transition-all duration-200 hover:shadow-md;
+  }
+
+  .stat-card .label {
+    @apply text-xs font-medium text-[#5C726A] uppercase tracking-wider;
+  }
+
+  .stat-card .value {
+    @apply text-3xl font-bold text-[#2D5A4C] my-1.5;
+  }
+
+  .stat-card .change {
+    @apply text-xs text-[#5C726A] bg-[#E4EBE7]/50 px-3 py-1 rounded-full inline-block;
+  }
+
+  .panel {
+    @apply bg-white rounded-2xl p-5 border border-[#E4EBE7] shadow-sm;
+  }
+
+  .page-header {
+    @apply flex justify-between items-center mb-7 flex-wrap gap-4;
+  }
+
+  .page-header h2 {
+    @apply font-bold text-2xl tracking-tight text-white;
+  }
+
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold inline-block;
+  }
+
+  .status-badge.active {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .status-badge.inactive {
+    @apply bg-gray-100 text-gray-500;
+  }
+
+  .status-badge.pending {
+    @apply bg-amber-100 text-amber-800;
+  }
+
+  .status-badge.present {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .status-badge.absent {
+    @apply bg-gray-100 text-gray-500;
+  }
+
+  .status-badge.late {
+    @apply bg-amber-100 text-amber-800;
+  }
+
+  .status-badge.published {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .status-badge.draft {
+    @apply bg-gray-100 text-gray-500;
+  }
+
+  .status-badge.archived {
+    @apply bg-red-100 text-red-700;
+  }
+
+  .status-badge.leader {
+    @apply bg-[#E8A94E]/20 text-[#C98A36];
+  }
+}
+
+/* Dark-scene form defaults */
+@layer base {
+  ::placeholder { color: rgba(255, 255, 255, 0.45); }
+  input[type="date"], input[type="time"], input[type="number"] { color-scheme: dark; }
+  select option { background-color: #0F2E25; color: #ffffff; }
+}
