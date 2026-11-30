@@ -46,39 +46,29 @@ const navGroups = [
   }
 ]
 
-const themes = {
-  light: {
-    aside: 'bg-white border-r border-border',
-    divider: 'border-primary/10',
-    logo: 'bg-white/80 ring-1 ring-primary/10',
-    title: 'text-primary',
-    muted: 'text-text-muted',
-    close: 'text-text-muted hover:text-text',
-    active: 'bg-primary text-white shadow-sm',
-    idle: 'text-text hover:bg-primary/5 hover:text-primary',
-    badge: 'bg-accent text-text',
-    avatar: 'bg-primary text-white',
-    name: 'text-text',
-    demo: 'text-accent-dark bg-accent/15',
-  },
-  dark: {
-    aside: 'bg-[color:var(--panel)] backdrop-blur-2xl border-r border-white/10',
-    divider: 'border-white/10',
-    logo: 'bg-white/90 ring-1 ring-white/30',
-    title: 'text-white',
-    muted: 'text-white/60',
-    close: 'text-white/60 hover:text-white',
-    active: 'bg-white/15 text-white ring-1 ring-white/20 shadow-lg shadow-black/10',
-    idle: 'text-white/75 hover:bg-white/10 hover:text-white',
-    badge: 'bg-accent text-[#10261F]',
-    avatar: 'bg-[linear-gradient(135deg,var(--banner-c),var(--banner-a))] ring-1 ring-white/30 text-white',
-    name: 'text-white',
-    demo: 'text-accent-light bg-accent/20',
-  },
+const glass = {
+  aside: 'bg-[color:var(--panel)] backdrop-blur-2xl border-r border-white/10',
+  divider: 'border-white/10',
+  logo: 'bg-white/90 ring-1 ring-white/30',
+  title: 'text-white',
+  muted: 'text-white/60',
+  close: 'text-white/60 hover:text-white',
+  active: 'bg-white/15 text-white ring-1 ring-white/20 shadow-lg shadow-black/10',
+  idle: 'text-white/75 hover:bg-white/10 hover:text-white',
+  badge: 'bg-accent text-[#10261F]',
+  avatar: 'bg-[linear-gradient(135deg,var(--banner-c),var(--banner-a))] ring-1 ring-white/30 text-white',
+  name: 'text-white',
+  demo: 'text-accent-light bg-accent/20',
 }
 
-export default function Sidebar({ user, onClose, dark = false }) {
-  const t = dark ? themes.dark : themes.light
+// 'glass' = translucent over the dashboard scene, 'rail' = solid dark panel on the light pages
+const themes = {
+  glass,
+  rail: { ...glass, aside: 'bg-[color:var(--panel-solid)] border-r border-white/10' },
+}
+
+export default function Sidebar({ user, onClose, theme = 'rail' }) {
+  const t = themes[theme] || themes.rail
   return (
     <aside className={`w-64 ${t.aside} h-screen flex flex-col`}>
       <div className={`flex items-center gap-3 px-5 py-5 border-b ${t.divider}`}>
