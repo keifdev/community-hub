@@ -25,9 +25,13 @@ app = FastAPI(
 )
 
 # CORS
+# CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "https://YOUR-VERCEL-URL.vercel.app"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://community-hub-app-delta.vercel.app"  # Your Vercel URL
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
